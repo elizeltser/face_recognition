@@ -1,0 +1,23 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "face-filter"
+version = "0.1.0"
+description = "Face-recognition-based photo scanning and filtering CLI"
+requires-python = ">=3.10"
+dependencies = [
+    "insightface",
+    "onnxruntime",
+    "opencv-python",
+    "numpy",
+    "pillow",
+    "tqdm",
+]
+
+[project.scripts]
+face-filter = "face_filter.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/face_filter"]
